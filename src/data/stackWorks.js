@@ -85,6 +85,58 @@ export const STACK_WORKS = [
               'Centralizes student register details, department records, contact info, notification toggles, and security settings.'
           }
         ]
+      },
+      {
+        id: 'roha-music-frames',
+        type: 'folder',
+        title: 'Roha — Music Streaming App',
+        subtitle: 'Mobile App UI Frames',
+        description:
+          'Modern dark-mode music streaming experience crafted in Figma featuring gradient onboarding, personalized discovery feed, mood-based exploration, unified search, listening analytics library, and listen-together settings.',
+        tag: 'UI Frames',
+        coverFrames: [
+          './assets/stack/figma/roha/01_onboarding.jpg',
+          './assets/stack/figma/roha/02_home_feed.jpg',
+          './assets/stack/figma/roha/03_explore_moods.jpg'
+        ],
+        frames: [
+          {
+            src: './assets/stack/figma/roha/01_onboarding.jpg',
+            title: '01 · Onboarding Welcome',
+            description:
+              'Vibrant gradient welcome screen introducing Roha and capturing the listener display name for collaborative Listen Together sessions.'
+          },
+          {
+            src: './assets/stack/figma/roha/02_home_feed.jpg',
+            title: '02 · Home Music Feed',
+            description:
+              'Showcases curated Top Picks, latest albums & singles, mood discovery cards, and a floating glassmorphic mini-player bar.'
+          },
+          {
+            src: './assets/stack/figma/roha/03_explore_moods.jpg',
+            title: '03 · Explore & Moods',
+            description:
+              'Color-coded mood and genre grid helping listeners quickly jump into Chill, Focus, Gaming, Workout, Party, or Romance mixes.'
+          },
+          {
+            src: './assets/stack/figma/roha/04_search.png',
+            title: '04 · Unified Search',
+            description:
+              'Clean search interface with segmented YouTube, Library, and Addons source tabs alongside quick-clear recent search history.'
+          },
+          {
+            src: './assets/stack/figma/roha/05_library.jpg',
+            title: '05 · Library & Listening Stats',
+            description:
+              'Displays personal listening time cards, offline downloads, local tracks, Spotify playlist import, liked songs, and favorite artists.'
+          },
+          {
+            src: './assets/stack/figma/roha/06_settings.png',
+            title: '06 · Settings & Listen Together',
+            description:
+              'Minimalist dark settings screen featuring instant search, @Predeesh account integration, and real-time Listen Together session sharing.'
+          }
+        ]
       }
     ]
   },
