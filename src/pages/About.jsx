@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import StatusRow from '../components/StatusRow';
 import {
   ArrowUpRight,
@@ -333,8 +334,9 @@ export default function About({ onNavigate }) {
       </div>
 
       {/* Interactive Certificate Verification Modal */}
-      {selectedCert && (
-        <div className="cert-modal-backdrop" onClick={() => setSelectedCert(null)}>
+      {selectedCert &&
+        createPortal(
+          <div className="cert-modal-backdrop" onClick={() => setSelectedCert(null)}>
           <div className="cert-modal-dialog" onClick={(e) => e.stopPropagation()}>
             <button
               className="cert-modal-close"
@@ -445,18 +447,20 @@ export default function About({ onNavigate }) {
               </a>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
       {/* Interactive Tech Stack Designs Showcase Modal */}
-      {selectedStack && (
-        <div
-          className="cert-modal-backdrop"
-          onClick={() => {
-            setSelectedStack(null);
-            setSelectedFolder(null);
-          }}
-        >
+      {selectedStack &&
+        createPortal(
+          <div
+            className="cert-modal-backdrop"
+            onClick={() => {
+              setSelectedStack(null);
+              setSelectedFolder(null);
+            }}
+          >
           <div
             ref={stackDialogRef}
             className="stack-modal-dialog"
@@ -698,16 +702,19 @@ export default function About({ onNavigate }) {
               )}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
       {/* Fullscreen Stack Lightbox with Prev/Next Navigation */}
-      {lightboxState && lightboxState.items[lightboxState.index] && (
-        <div
-          className="lightbox-backdrop"
-          style={{ zIndex: 10050 }}
-          onClick={() => setLightboxState(null)}
-        >
+      {lightboxState &&
+        lightboxState.items[lightboxState.index] &&
+        createPortal(
+          <div
+            className="lightbox-backdrop"
+            style={{ zIndex: 10050 }}
+            onClick={() => setLightboxState(null)}
+          >
           <div className="stack-lightbox-content" onClick={(e) => e.stopPropagation()}>
             <button
               className="lightbox-close-btn"
@@ -772,8 +779,9 @@ export default function About({ onNavigate }) {
               )}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </div>
   );
 }
