@@ -355,6 +355,69 @@ export const STACK_WORKS = [
         tag: 'Event Poster',
         description:
           'High-energy dark concert-backdrop poster for Ideathon 2025 featuring bold brush lettering, a 3D robot mascot, and team event details.'
+      },
+      {
+        id: 'canva-wall-frame-collage',
+        type: 'design',
+        src: './assets/stack/canva/16_wall_frame_collage.jpg',
+        title: 'Aesthetic Wall Poster Frame Collage',
+        tag: 'Poster Grid',
+        description:
+          'Curated gallery-wall mockup featuring custom graphic art prints, motivational typography, character posters, and a minimalist music wave frame.'
+      },
+      {
+        id: 'canva-skyx-mou',
+        type: 'design',
+        src: './assets/stack/canva/17_skyx_aerospace_mou.jpg',
+        title: 'AI&ML × SKYX Aerospace MoU Post',
+        tag: 'Social Post',
+        description:
+          'Institutional announcement graphic highlighting the Memorandum of Understanding signed between the AI&ML Department and SKYX Aerospace Pvt Ltd.'
+      },
+      {
+        id: 'canva-welcome-freshers',
+        type: 'design',
+        src: './assets/stack/canva/18_welcome_freshers_2025.jpg',
+        title: 'Welcome Freshers 2025 — AI&ML Banner',
+        tag: 'Event Banner',
+        description:
+          'Vibrant yellow halftone welcome banner for first-year AI&ML freshers featuring a 3D robot mascot and bold display typography.'
+      },
+      {
+        id: 'canva-iccict-workshop',
+        type: 'design',
+        src: './assets/stack/canva/19_iccict_preconference_workshop.jpg',
+        title: 'ICCICT 2K26 — Pre-Conference Workshop Flyer',
+        tag: 'Workshop Flyer',
+        description:
+          'International pre-conference workshop poster in collaboration with Curtin University Malaysia highlighting cybersecurity and AI sessions.'
+      },
+      {
+        id: 'canva-prompt-battle-arena',
+        type: 'design',
+        src: './assets/stack/canva/20_prompt_battle_arena.jpg',
+        title: 'Prompt Battle Arena — UI/UX AI Contest',
+        tag: 'Event Poster',
+        description:
+          'Futuristic dark neon event poster for World Programmer’s Day inviting students to build responsive AI-assisted UI/UX websites across four themes.'
+      },
+      {
+        id: 'canva-poopunitha-invitation',
+        type: 'design',
+        src: './assets/stack/canva/21_poopunitha_invitation.jpg',
+        title: 'Floral Ceremony Invitation Card',
+        tag: 'Invitation',
+        description:
+          'Soft blush-toned bilingual Tamil-and-English celebration card framed with watercolor poppy florals, serif typography, and a venue QR placeholder.'
+      },
+      {
+        id: 'canva-genai-llms-workshop',
+        type: 'design',
+        src: './assets/stack/canva/22_genai_llms_workshop.jpg',
+        title: 'Generative AI & LLMs Workshop Recap',
+        tag: 'Event Recap',
+        description:
+          'Deep indigo curved-wave poster documenting a hands-on Generative AI and LLM workshop led by a Mindgraph Technologies Data & AI Engineer.'
       }
     ]
   },
