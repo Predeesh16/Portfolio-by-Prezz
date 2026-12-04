@@ -1,19 +1,101 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import StatusRow from '../components/StatusRow';
-import { ArrowUpRight, Award, CheckCircle2, ExternalLink, X, Eye, Download, Maximize2 } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  CheckCircle2,
+  ExternalLink,
+  X,
+  Eye,
+  Download,
+  Maximize2,
+  Folder,
+  FolderOpen,
+  ZoomIn,
+  Layers
+} from 'lucide-react';
 import { CERTIFICATES_DATA } from '../data/certificates';
+import { STACK_WORKS } from '../data/stackWorks';
 
 export default function About({ onNavigate }) {
   const [selectedCert, setSelectedCert] = useState(null);
+  const [selectedStack, setSelectedStack] = useState(null);
+  const [selectedFolder, setSelectedFolder] = useState(null);
+  const [lightboxState, setLightboxState] = useState(null); // { items: [], index: number }
+  const stackDialogRef = useRef(null);
 
-  // Close modal on Escape
+  // Keyboard navigation & Escape close
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedCert(null);
+      if (e.key === 'Escape') {
+        if (lightboxState) {
+          setLightboxState(null);
+        } else if (selectedFolder) {
+          setSelectedFolder(null);
+        } else if (selectedStack) {
+          setSelectedStack(null);
+        } else {
+          setSelectedCert(null);
+        }
+        return;
+      }
+
+      if (lightboxState && lightboxState.items.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setLightboxState((prev) =>
+            prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+          );
+        } else if (e.key === 'ArrowLeft') {
+          setLightboxState((prev) =>
+            prev
+              ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length }
+              : null
+          );
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [lightboxState, selectedFolder, selectedStack]);
+
+  // Lock body scroll when any modal is open
+  useEffect(() => {
+    if (selectedCert || selectedStack || lightboxState) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedCert, selectedStack, lightboxState]);
+
+  const handleOpenStack = (stack) => {
+    setSelectedStack(stack);
+    setSelectedFolder(null);
+  };
+
+  const handleOpenFolder = (folder) => {
+    setSelectedFolder(folder);
+    if (stackDialogRef.current) {
+      stackDialogRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const getStackSummary = (stack) => {
+    if (!stack.items || stack.items.length === 0) return 'coming soon';
+    const folders = stack.items.filter((i) => i.type === 'folder');
+    const standalone = stack.items.filter((i) => i.type !== 'folder');
+    const totalFrames = folders.reduce((acc, f) => acc + (f.frames?.length || 0), 0);
+
+    if (folders.length > 0 && standalone.length === 0) {
+      return `${folders.length} ${folders.length === 1 ? 'folder' : 'folders'} · ${totalFrames} frames`;
+    }
+    const totalWorks = standalone.length + totalFrames;
+    return `${totalWorks} ${totalWorks === 1 ? 'design' : 'designs'}`;
+  };
 
   return (
     <div className="about-page page-enter">
@@ -101,66 +183,58 @@ export default function About({ onNavigate }) {
 
         {/* Tech Stack Section */}
         <section className="stack-section">
-          <div className="section-label">.stack</div>
-          
+          <div className="stack-header-row">
+            <div className="section-label" style={{ marginBottom: 0 }}>.stack</div>
+            <span className="stack-hint-label">click any tool to view designs</span>
+          </div>
+
           <div className="stack-grid">
-            <div className="stack-card-item">
-              <div className="stack-icon">
-                <img
-                  src="./assets/framer.png"
-                  alt="Framer"
-                  onError={(e) => {
-                    e.target.src = 'https://framerusercontent.com/images/QAtzzP7NvyjnEy2SMOGhzaj8u0.png';
+            {STACK_WORKS.map((stack) => {
+              const hasWorks = stack.items && stack.items.length > 0;
+              return (
+                <div
+                  key={stack.id}
+                  role="button"
+                  tabIndex={0}
+                  className={`stack-card-item stack-card-interactive ${hasWorks ? 'has-works' : ''}`}
+                  onClick={() => handleOpenStack(stack)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenStack(stack);
+                    }
                   }}
-                />
-              </div>
-              <div>
-                <div className="stack-info-title">Framer</div>
-                <div className="stack-info-role">web design & interactions</div>
-              </div>
-            </div>
+                  aria-label={`View ${stack.name} designs`}
+                >
+                  <div className="stack-card-main">
+                    <div className="stack-icon">
+                      <img
+                        src={stack.icon}
+                        alt={stack.name}
+                        onError={(e) => {
+                          if (stack.fallbackIcon && e.target.src !== stack.fallbackIcon) {
+                            e.target.src = stack.fallbackIcon;
+                          }
+                        }}
+                      />
+                    </div>
+                    <div className="stack-info-col">
+                      <div className="stack-info-title">{stack.name}</div>
+                      <div className="stack-info-role">{stack.role}</div>
+                    </div>
+                  </div>
 
-            <div className="stack-card-item">
-              <div className="stack-icon">
-                <img
-                  src="./assets/figma.png"
-                  alt="Figma"
-                  onError={(e) => {
-                    e.target.src = 'https://framerusercontent.com/images/nLogQeUaBhk64fJVUBj5LsliOg.png';
-                  }}
-                />
-              </div>
-              <div>
-                <div className="stack-info-title">Figma</div>
-                <div className="stack-info-role">product design & prototyping</div>
-              </div>
-            </div>
-
-            <div className="stack-card-item">
-              <div className="stack-icon">
-                <img
-                  src="./assets/canva.svg"
-                  alt="Canva"
-                />
-              </div>
-              <div>
-                <div className="stack-info-title">Canva</div>
-                <div className="stack-info-role">visual design & branding</div>
-              </div>
-            </div>
-
-            <div className="stack-card-item">
-              <div className="stack-icon">
-                <img
-                  src="./assets/html.svg"
-                  alt="HTML"
-                />
-              </div>
-              <div>
-                <div className="stack-info-title">HTML</div>
-                <div className="stack-info-role">web structure & semantics</div>
-              </div>
-            </div>
+                  <div className="stack-card-action-row">
+                    <span className={`stack-count-pill ${hasWorks ? 'active' : ''}`}>
+                      {getStackSummary(stack)}
+                    </span>
+                    <span className="stack-open-arrow">
+                      <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 
@@ -369,6 +443,333 @@ export default function About({ onNavigate }) {
                 <span>view full certificate document</span>
                 <ExternalLink size={15} />
               </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Interactive Tech Stack Designs Showcase Modal */}
+      {selectedStack && (
+        <div
+          className="cert-modal-backdrop"
+          onClick={() => {
+            setSelectedStack(null);
+            setSelectedFolder(null);
+          }}
+        >
+          <div
+            ref={stackDialogRef}
+            className="stack-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedStack.name} Showcase`}
+          >
+            <button
+              className="cert-modal-close"
+              onClick={() => {
+                setSelectedStack(null);
+                setSelectedFolder(null);
+              }}
+              aria-label="Close stack showcase"
+            >
+              <X size={20} />
+            </button>
+
+            {/* Modal Header */}
+            <div className="stack-modal-header">
+              {selectedFolder ? (
+                <div className="stack-modal-breadcrumb-wrap">
+                  <button
+                    className="stack-back-btn"
+                    onClick={() => setSelectedFolder(null)}
+                  >
+                    <ArrowLeft size={15} />
+                    <span>back to {selectedStack.name}</span>
+                  </button>
+                  <div className="stack-folder-title-row">
+                    <div
+                      className="stack-folder-badge-icon"
+                      style={{ color: selectedStack.accentColor }}
+                    >
+                      <FolderOpen size={20} />
+                    </div>
+                    <div>
+                      <h2 className="stack-modal-title">{selectedFolder.title}</h2>
+                      <p className="stack-modal-subtitle">
+                        {selectedFolder.subtitle} · {selectedFolder.frames.length} UI frames
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="stack-modal-tool-header">
+                  <div className="stack-modal-tool-icon">
+                    <img
+                      src={selectedStack.icon}
+                      alt={selectedStack.name}
+                      onError={(e) => {
+                        if (selectedStack.fallbackIcon && e.target.src !== selectedStack.fallbackIcon) {
+                          e.target.src = selectedStack.fallbackIcon;
+                        }
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <div className="stack-modal-kicker">
+                      <Layers size={12} />
+                      <span>tool showcase</span>
+                    </div>
+                    <h2 className="stack-modal-title">{selectedStack.name}</h2>
+                    <p className="stack-modal-subtitle">{selectedStack.role}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Modal Body */}
+            <div className="stack-modal-body">
+              {selectedFolder ? (
+                <>
+                  {selectedFolder.description && (
+                    <p className="stack-folder-desc-banner">{selectedFolder.description}</p>
+                  )}
+                  <div className="stack-frames-grid">
+                    {selectedFolder.frames.map((frame, fIdx) => (
+                      <div
+                        key={fIdx}
+                        className="stack-frame-card"
+                        onClick={() =>
+                          setLightboxState({
+                            items: selectedFolder.frames,
+                            index: fIdx
+                          })
+                        }
+                      >
+                        <div className="stack-frame-thumb">
+                          <img src={frame.src} alt={frame.title} loading="lazy" />
+                          <div className="stack-zoom-pill">
+                            <ZoomIn size={14} />
+                          </div>
+                        </div>
+                        <div className="stack-frame-meta">
+                          <h3 className="stack-frame-title">{frame.title}</h3>
+                          <p className="stack-frame-caption">{frame.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : selectedStack.items.length === 0 ? (
+                <div className="stack-empty-state">
+                  <div className="stack-empty-icon">
+                    <img
+                      src={selectedStack.icon}
+                      alt={selectedStack.name}
+                      onError={(e) => {
+                        if (selectedStack.fallbackIcon && e.target.src !== selectedStack.fallbackIcon) {
+                          e.target.src = selectedStack.fallbackIcon;
+                        }
+                      }}
+                    />
+                  </div>
+                  <h3 className="stack-empty-title">
+                    {selectedStack.name} designs coming soon
+                  </h3>
+                  <p className="stack-empty-desc">
+                    Curated works crafted with {selectedStack.name} are being added here shortly.
+                  </p>
+                </div>
+              ) : (
+                <div className="stack-showcase-sections">
+                  {/* UI Frame Folders */}
+                  {selectedStack.items.some((i) => i.type === 'folder') && (
+                    <div className="stack-folders-grid">
+                      {selectedStack.items
+                        .filter((i) => i.type === 'folder')
+                        .map((folder) => (
+                          <div
+                            key={folder.id}
+                            className="stack-folder-card"
+                            onClick={() => handleOpenFolder(folder)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                handleOpenFolder(folder);
+                              }
+                            }}
+                          >
+                            {/* Folder Tab Top */}
+                            <div className="stack-folder-tab-bar">
+                              <div className="stack-folder-tab-pill">
+                                <Folder size={14} style={{ color: selectedStack.accentColor }} />
+                                <span>{folder.tag || 'UI Frames'}</span>
+                              </div>
+                              <span className="stack-folder-count">
+                                {folder.frames.length} frames
+                              </span>
+                            </div>
+
+                            {/* Stacked Preview Fan */}
+                            <div className="stack-folder-preview-stage">
+                              {(folder.coverFrames || folder.frames.slice(0, 3).map((f) => f.src)).map(
+                                (thumbSrc, tIdx) => (
+                                  <div
+                                    key={tIdx}
+                                    className={`stack-folder-mini-frame mini-frame-${tIdx}`}
+                                  >
+                                    <img
+                                      src={thumbSrc}
+                                      alt={`${folder.title} preview ${tIdx + 1}`}
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                )
+                              )}
+                            </div>
+
+                            {/* Folder Text & Open CTA */}
+                            <div className="stack-folder-card-info">
+                              <h3 className="stack-folder-card-title">{folder.title}</h3>
+                              <p className="stack-folder-card-desc">{folder.description}</p>
+                              <div className="stack-folder-open-row">
+                                <span>open folder</span>
+                                <ArrowRight size={14} />
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  )}
+
+                  {/* Standalone Designs (e.g., Canva posters, HTML pages, Framer sites) */}
+                  {selectedStack.items.some((i) => i.type !== 'folder') && (
+                    <div className="stack-designs-grid">
+                      {(() => {
+                        const standaloneList = selectedStack.items.filter(
+                          (i) => i.type !== 'folder'
+                        );
+                        return standaloneList.map((design, dIdx) => (
+                          <div
+                            key={design.id || dIdx}
+                            className="stack-design-card"
+                            onClick={() =>
+                              setLightboxState({
+                                items: standaloneList,
+                                index: dIdx
+                              })
+                            }
+                          >
+                            <div className="stack-design-thumb">
+                              <img src={design.src} alt={design.title} loading="lazy" />
+                              <div className="stack-zoom-pill">
+                                <ZoomIn size={14} />
+                              </div>
+                            </div>
+                            <div className="stack-design-meta">
+                              <div className="stack-design-title-row">
+                                <h3 className="stack-frame-title">{design.title}</h3>
+                                {design.tag && (
+                                  <span className="stack-design-tag">{design.tag}</span>
+                                )}
+                              </div>
+                              <p className="stack-frame-caption">{design.description}</p>
+                              {design.liveUrl && (
+                                <a
+                                  href={design.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="stack-design-live-link"
+                                  onClick={(e) => e.stopPropagation()}
+                                >
+                                  <span>visit live</span>
+                                  <ExternalLink size={12} />
+                                </a>
+                              )}
+                            </div>
+                          </div>
+                        ));
+                      })()}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Fullscreen Stack Lightbox with Prev/Next Navigation */}
+      {lightboxState && lightboxState.items[lightboxState.index] && (
+        <div
+          className="lightbox-backdrop"
+          style={{ zIndex: 10050 }}
+          onClick={() => setLightboxState(null)}
+        >
+          <div className="stack-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="lightbox-close-btn"
+              onClick={() => setLightboxState(null)}
+              aria-label="Close fullscreen preview"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="stack-lightbox-stage">
+              {lightboxState.items.length > 1 && (
+                <button
+                  className="stack-lightbox-nav prev"
+                  onClick={() =>
+                    setLightboxState((prev) => ({
+                      ...prev,
+                      index: (prev.index - 1 + prev.items.length) % prev.items.length
+                    }))
+                  }
+                  aria-label="Previous design"
+                >
+                  <ArrowLeft size={20} />
+                </button>
+              )}
+
+              <img
+                src={lightboxState.items[lightboxState.index].src}
+                alt={lightboxState.items[lightboxState.index].title}
+              />
+
+              {lightboxState.items.length > 1 && (
+                <button
+                  className="stack-lightbox-nav next"
+                  onClick={() =>
+                    setLightboxState((prev) => ({
+                      ...prev,
+                      index: (prev.index + 1) % prev.items.length
+                    }))
+                  }
+                  aria-label="Next design"
+                >
+                  <ArrowRight size={20} />
+                </button>
+              )}
+            </div>
+
+            <div className="stack-lightbox-footer">
+              <div className="stack-lightbox-title-row">
+                <span className="stack-lightbox-title">
+                  {lightboxState.items[lightboxState.index].title}
+                </span>
+                {lightboxState.items.length > 1 && (
+                  <span className="stack-lightbox-counter">
+                    {lightboxState.index + 1} / {lightboxState.items.length}
+                  </span>
+                )}
+              </div>
+              {lightboxState.items[lightboxState.index].description && (
+                <p className="lightbox-caption">
+                  {lightboxState.items[lightboxState.index].description}
+                </p>
+              )}
             </div>
           </div>
         </div>
