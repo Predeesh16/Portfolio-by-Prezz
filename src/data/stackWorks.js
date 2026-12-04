@@ -1,14 +1,5 @@
 export const STACK_WORKS = [
   {
-    id: 'framer',
-    name: 'Framer',
-    role: 'web design & interactions',
-    icon: './assets/framer.png',
-    fallbackIcon: 'https://framerusercontent.com/images/QAtzzP7NvyjnEy2SMOGhzaj8u0.png',
-    accentColor: '#0099ff',
-    items: []
-  },
-  {
     id: 'figma',
     name: 'Figma',
     role: 'product design & prototyping',
@@ -427,6 +418,46 @@ export const STACK_WORKS = [
     role: 'web structure & semantics',
     icon: './assets/html.svg',
     accentColor: '#e34f26',
+    items: [
+      {
+        id: 'html-astralglow-login',
+        type: 'design',
+        src: './assets/astralglow_2.png',
+        title: 'AstralGlow.in — Login & About Landing',
+        tag: 'Live Website',
+        liveUrl: 'https://predeesh16.github.io/AstralGlow.in/index.html',
+        description:
+          'Cosmic dark-themed landing and authentication portal featuring email login, account creation, About Us overview, and social contact links.'
+      },
+      {
+        id: 'html-astralglow-collections',
+        type: 'design',
+        src: './assets/astralglow_1.png',
+        title: 'AstralGlow.in — Quote Collections & Search',
+        tag: 'Live Website',
+        liveUrl: 'https://predeesh16.github.io/AstralGlow.in/index.html',
+        description:
+          'Interactive category hub with cosmic search allowing users to browse 24 curated quote topics including Mindfulness, Stoic, Love, and Motivation.'
+      },
+      {
+        id: 'html-astralglow-faith',
+        type: 'design',
+        src: './assets/astralglow_3.png',
+        title: 'AstralGlow.in — Faith Quotes Feed',
+        tag: 'Live Website',
+        liveUrl: 'https://predeesh16.github.io/AstralGlow.in/index.html',
+        description:
+          'Responsive multi-column inspirational quote grid built with semantic HTML and CSS featuring one-click copy buttons over a starry backdrop.'
+      }
+    ]
+  },
+  {
+    id: 'framer',
+    name: 'Framer',
+    role: 'web design & interactions',
+    icon: './assets/framer.png',
+    fallbackIcon: 'https://framerusercontent.com/images/QAtzzP7NvyjnEy2SMOGhzaj8u0.png',
+    accentColor: '#0099ff',
     items: []
   }
 ];

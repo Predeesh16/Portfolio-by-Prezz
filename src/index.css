@@ -2638,19 +2638,24 @@ html {
 .stack-design-live-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 6px;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 11px;
+  border-radius: 999px;
   text-decoration: none;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .stack-design-live-link:hover {
-  opacity: 1;
-  text-decoration: underline;
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
 }
 
 /* Empty State */
