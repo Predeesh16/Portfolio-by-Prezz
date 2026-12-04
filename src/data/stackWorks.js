@@ -192,7 +192,171 @@ export const STACK_WORKS = [
     role: 'visual design & branding',
     icon: './assets/canva.svg',
     accentColor: '#00c4cc',
-    items: []
+    items: [
+      {
+        id: 'atti-cafe-pdf',
+        type: 'pdf',
+        title: 'Atti Cafe — Promotional Voucher & Menu Flyer',
+        tag: '2-Page PDF',
+        pdfUrl: './assets/stack/canva/pdfs/atti_cafe.pdf',
+        cover: './assets/stack/canva/pdfs/atti_cafe_page1.png',
+        pages: [
+          './assets/stack/canva/pdfs/atti_cafe_page1.png',
+          './assets/stack/canva/pdfs/atti_cafe_page2.png'
+        ],
+        description:
+          'Two-sided cafe promotional flyer and student coupon card designed for Atti Cafe with bold food visuals, combo offers, and an Instagram QR code.'
+      },
+      {
+        id: 'conference-invitation-pdf',
+        type: 'pdf',
+        title: 'ICCICT 2K26 — International Conference Invitation',
+        tag: '2-Page PDF',
+        pdfUrl: './assets/stack/canva/pdfs/conference_invitation.pdf',
+        cover: './assets/stack/canva/pdfs/conference_invitation_page1.png',
+        pages: [
+          './assets/stack/canva/pdfs/conference_invitation_page1.png',
+          './assets/stack/canva/pdfs/conference_invitation_page2.png'
+        ],
+        description:
+          'Two-page conference invitation for the 3rd International Conference (ICCICT 2K26) detailing the programme schedule, dignitaries, and keynote speakers.'
+      },
+      {
+        id: 'canva-world-programming-day',
+        type: 'design',
+        src: './assets/stack/canva/01_world_programming_day.jpg',
+        title: 'World Programming Day — Poster Making',
+        tag: 'Event Poster',
+        description:
+          'Event announcement poster for the AI&ML Department celebrating World Programming Day with a cyberpunk sketch artwork and submission QR code.'
+      },
+      {
+        id: 'canva-griha-pravesh',
+        type: 'design',
+        src: './assets/stack/canva/02_griha_pravesh_invitation.jpg',
+        title: 'Griha Pravesh Ceremony Invitation',
+        tag: 'Invitation',
+        description:
+          'Traditional floral housewarming invitation pairing warm gold calligraphy, hanging brass diyas, and a custom character illustration.'
+      },
+      {
+        id: 'canva-astral-glow-logo',
+        type: 'design',
+        src: './assets/stack/canva/03_astral_glow_logo.jpg',
+        title: 'Astral Glow — Brand Wordmark',
+        tag: 'Brand Logo',
+        description:
+          'Minimalist split-contrast typographic logo for Astral Glow combining bold black-and-white editorial framing.'
+      },
+      {
+        id: 'canva-aiml-mou',
+        type: 'design',
+        src: './assets/stack/canva/04_aiml_elysium_mou.jpg',
+        title: 'AI&ML × Elysium Technologies MoU Post',
+        tag: 'Social Post',
+        description:
+          'Official department post announcing the Memorandum of Understanding signed with Elysium Technologies for internship and placement training.'
+      },
+      {
+        id: 'canva-ngp-admission-2025',
+        type: 'design',
+        src: './assets/stack/canva/05_ngp_admission_2025.jpg',
+        title: 'Dr. N.G.P. College Admission 2025 Flyer',
+        tag: 'Admission Flyer',
+        description:
+          'Geometric teal-and-gold admissions promotional flyer showcasing hexagonal campus photography, key dates, and enrollment contacts.'
+      },
+      {
+        id: 'canva-histara-logo',
+        type: 'design',
+        src: './assets/stack/canva/06_histara_logo.png',
+        title: 'Histara Tour & Travel — Logo Design',
+        tag: 'Brand Logo',
+        description:
+          'Monochrome travel brand identity combining a minimalist backpacker illustration with clean boxed display typography.'
+      },
+      {
+        id: 'canva-crezia-2025',
+        type: 'design',
+        src: './assets/stack/canva/07_crezia_2025_banner.jpg',
+        title: 'CREZIA 2025 — State Level Hackathon Banner',
+        tag: 'Event Banner',
+        description:
+          'Warm illustrated promotional banner for CREZIA 2025 State Level Hackathon highlighting cash prizes and innovation themes.'
+      },
+      {
+        id: 'canva-crezia-2026-tracks',
+        type: 'design',
+        src: './assets/stack/canva/08_crezia_2026_hcl_guvi.jpg',
+        title: 'CREZIA 2026 (HCL | GUVI) — Tracks Poster',
+        tag: 'Hackathon Poster',
+        description:
+          'Structured aqua-and-violet hackathon guidelines flyer in association with HCL and GUVI listing focus tracks, rules, and registration QR.'
+      },
+      {
+        id: 'canva-crezia-2026-cover',
+        type: 'design',
+        src: './assets/stack/canva/09_crezia_2026_cover.jpg',
+        title: 'CREZIA 2026 — Official Cover Graphic',
+        tag: 'Event Cover',
+        description:
+          'Deep teal title banner for the CREZIA 2026 State Level Hackathon organized by the Faculty of Computer Science with HCL | GUVI.'
+      },
+      {
+        id: 'canva-kgs-achievement',
+        type: 'design',
+        src: './assets/stack/canva/10_kgs_ca_achievement.jpg',
+        title: 'KGS School — CA Foundation Congratulatory Poster',
+        tag: 'Achievement Poster',
+        description:
+          'Celebratory gold-themed school recognition poster honoring a student for clearing the CA Foundation Examination.'
+      },
+      {
+        id: 'canva-wedding-invitation',
+        type: 'design',
+        src: './assets/stack/canva/11_wedding_invitation.jpg',
+        title: 'Traditional Indian Wedding Invitation',
+        tag: 'Wedding Card',
+        description:
+          'Ornate temple-arch wedding invitation card featuring floral side borders, classic gold typography, ceremony timings, and a venue QR section.'
+      },
+      {
+        id: 'canva-sdc-congrats',
+        type: 'design',
+        src: './assets/stack/canva/12_sdc_congratulations.jpg',
+        title: 'Student Development Council — Felicitation Post',
+        tag: 'Social Post',
+        description:
+          'Textured dark fabric announcement graphic congratulating AI&ML students elected to the Student Development Council.'
+      },
+      {
+        id: 'canva-iccict-2k27',
+        type: 'design',
+        src: './assets/stack/canva/13_iccict_2k27_brochure.jpg',
+        title: 'ICCICT 2K27 — 4th International Conference Brochure',
+        tag: 'Conference Brochure',
+        description:
+          'Information-dense academic conference brochure presenting patrons, committee members, 30+ research tracks, and registration fee tiers.'
+      },
+      {
+        id: 'canva-visiting-faculty',
+        type: 'design',
+        src: './assets/stack/canva/14_visiting_faculty_lecture.jpg',
+        title: 'Visiting Faculty Lecture — AI Code Development',
+        tag: 'Event Recap',
+        description:
+          'Organic blob photo-collage recap poster documenting an expert session on AI Driven Code Development by a Bosch AI Architect.'
+      },
+      {
+        id: 'canva-ideathon-2025',
+        type: 'design',
+        src: './assets/stack/canva/15_ideathon_2025_poster.jpg',
+        title: 'IDEATHON 2025 — Intra Departmental Poster',
+        tag: 'Event Poster',
+        description:
+          'High-energy dark concert-backdrop poster for Ideathon 2025 featuring bold brush lettering, a 3D robot mascot, and team event details.'
+      }
+    ]
   },
   {
     id: 'html',

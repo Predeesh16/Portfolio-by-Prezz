@@ -2771,6 +2771,271 @@ html {
   border-radius: 999px;
 }
 
+/* Stack Subsections & Multi-Page PDF Cards */
+.stack-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stack-subsection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stack-subsection-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.stack-subsection-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.stack-pdfs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.stack-pdf-card {
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stack-pdf-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 196, 204, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.stack-pdf-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stack-pdf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #00c4cc;
+  background: rgba(0, 196, 204, 0.1);
+  border: 1px solid rgba(0, 196, 204, 0.25);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.stack-pdf-scroll-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.stack-pdf-thumb {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: #08090a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.stack-pdf-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease;
+}
+
+.stack-pdf-card:hover .stack-pdf-thumb img {
+  transform: scale(1.03);
+}
+
+.stack-pdf-page-stack-indicator {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Scrollable PDF Viewer Modal */
+.stack-pdf-viewer-dialog {
+  position: relative;
+  background: #0e0e10;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  max-width: 920px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.92);
+  animation: pageFadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stack-pdf-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  background: #141416;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.stack-pdf-viewer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stack-pdf-viewer-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(0, 196, 204, 0.1);
+  border: 1px solid rgba(0, 196, 204, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stack-pdf-viewer-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.stack-pdf-viewer-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+
+.stack-pdf-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.stack-pdf-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stack-pdf-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.08);
+}
+
+.stack-pdf-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background: #070809;
+  scroll-behavior: smooth;
+}
+
+.stack-pdf-viewer-desc {
+  max-width: 780px;
+  margin: 0 auto 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.stack-pdf-pages-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.stack-pdf-page-sheet {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack-pdf-page-label {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.stack-pdf-page-sheet img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+  background: #ffffff;
+}
+
 @media (max-width: 640px) {
   .stack-modal-dialog {
     padding: 22px 16px 26px;
@@ -2779,7 +3044,8 @@ html {
   }
   .stack-frames-grid,
   .stack-designs-grid,
-  .stack-folders-grid {
+  .stack-folders-grid,
+  .stack-pdfs-grid {
     grid-template-columns: 1fr;
   }
   .stack-lightbox-stage img {
@@ -2789,6 +3055,22 @@ html {
   .stack-lightbox-nav {
     width: 34px;
     height: 34px;
+  }
+  .stack-pdf-viewer-dialog {
+    max-height: 95vh;
+    border-radius: 18px;
+  }
+  .stack-pdf-viewer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+  .stack-pdf-viewer-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .stack-pdf-scroll-area {
+    padding: 16px;
   }
 }
 

@@ -15,7 +15,9 @@ import {
   Folder,
   FolderOpen,
   ZoomIn,
-  Layers
+  Layers,
+  FileText,
+  ScrollText
 } from 'lucide-react';
 import { CERTIFICATES_DATA } from '../data/certificates';
 import { STACK_WORKS } from '../data/stackWorks';
@@ -24,6 +26,7 @@ export default function About({ onNavigate }) {
   const [selectedCert, setSelectedCert] = useState(null);
   const [selectedStack, setSelectedStack] = useState(null);
   const [selectedFolder, setSelectedFolder] = useState(null);
+  const [pdfViewerItem, setPdfViewerItem] = useState(null);
   const [lightboxState, setLightboxState] = useState(null); // { items: [], index: number }
   const stackDialogRef = useRef(null);
 
@@ -33,6 +36,8 @@ export default function About({ onNavigate }) {
       if (e.key === 'Escape') {
         if (lightboxState) {
           setLightboxState(null);
+        } else if (pdfViewerItem) {
+          setPdfViewerItem(null);
         } else if (selectedFolder) {
           setSelectedFolder(null);
         } else if (selectedStack) {
@@ -59,11 +64,11 @@ export default function About({ onNavigate }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxState, selectedFolder, selectedStack]);
+  }, [lightboxState, pdfViewerItem, selectedFolder, selectedStack]);
 
   // Lock body scroll when any modal is open
   useEffect(() => {
-    if (selectedCert || selectedStack || lightboxState) {
+    if (selectedCert || selectedStack || pdfViewerItem || lightboxState) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -71,11 +76,12 @@ export default function About({ onNavigate }) {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [selectedCert, selectedStack, lightboxState]);
+  }, [selectedCert, selectedStack, pdfViewerItem, lightboxState]);
 
   const handleOpenStack = (stack) => {
     setSelectedStack(stack);
     setSelectedFolder(null);
+    setPdfViewerItem(null);
   };
 
   const handleOpenFolder = (folder) => {
@@ -88,13 +94,17 @@ export default function About({ onNavigate }) {
   const getStackSummary = (stack) => {
     if (!stack.items || stack.items.length === 0) return 'coming soon';
     const folders = stack.items.filter((i) => i.type === 'folder');
-    const standalone = stack.items.filter((i) => i.type !== 'folder');
+    const pdfs = stack.items.filter((i) => i.type === 'pdf');
+    const designs = stack.items.filter((i) => i.type === 'design');
     const totalFrames = folders.reduce((acc, f) => acc + (f.frames?.length || 0), 0);
 
-    if (folders.length > 0 && standalone.length === 0) {
+    if (folders.length > 0 && pdfs.length === 0 && designs.length === 0) {
       return `${folders.length} ${folders.length === 1 ? 'folder' : 'folders'} · ${totalFrames} frames`;
     }
-    const totalWorks = standalone.length + totalFrames;
+    if (pdfs.length > 0 && designs.length > 0) {
+      return `${pdfs.length} ${pdfs.length === 1 ? 'PDF' : 'PDFs'} · ${designs.length} designs`;
+    }
+    const totalWorks = designs.length + pdfs.length + totalFrames;
     return `${totalWorks} ${totalWorks === 1 ? 'design' : 'designs'}`;
   };
 
@@ -648,54 +658,134 @@ export default function About({ onNavigate }) {
                     </div>
                   )}
 
-                  {/* Standalone Designs (e.g., Canva posters, HTML pages, Framer sites) */}
-                  {selectedStack.items.some((i) => i.type !== 'folder') && (
-                    <div className="stack-designs-grid">
-                      {(() => {
-                        const standaloneList = selectedStack.items.filter(
-                          (i) => i.type !== 'folder'
-                        );
-                        return standaloneList.map((design, dIdx) => (
-                          <div
-                            key={design.id || dIdx}
-                            className="stack-design-card"
-                            onClick={() =>
-                              setLightboxState({
-                                items: standaloneList,
-                                index: dIdx
-                              })
-                            }
-                          >
-                            <div className="stack-design-thumb">
-                              <img src={design.src} alt={design.title} loading="lazy" />
-                              <div className="stack-zoom-pill">
-                                <ZoomIn size={14} />
+                  {/* Multi-Page PDF Documents (Scrollable) */}
+                  {selectedStack.items.some((i) => i.type === 'pdf') && (
+                    <div className="stack-subsection">
+                      <div className="stack-subsection-header">
+                        <div className="stack-subsection-title">
+                          <FileText size={15} style={{ color: selectedStack.accentColor }} />
+                          <span>Multi-Page PDF Designs</span>
+                        </div>
+                        <span className="stack-subsection-hint">
+                          click to scroll through pages
+                        </span>
+                      </div>
+
+                      <div className="stack-pdfs-grid">
+                        {selectedStack.items
+                          .filter((i) => i.type === 'pdf')
+                          .map((pdfItem) => (
+                            <div
+                              key={pdfItem.id}
+                              className="stack-pdf-card"
+                              onClick={() => setPdfViewerItem(pdfItem)}
+                              role="button"
+                              tabIndex={0}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                  e.preventDefault();
+                                  setPdfViewerItem(pdfItem);
+                                }
+                              }}
+                            >
+                              <div className="stack-pdf-top-bar">
+                                <span className="stack-pdf-badge">
+                                  <FileText size={12} />
+                                  <span>{pdfItem.tag || 'PDF'}</span>
+                                </span>
+                                <span className="stack-pdf-scroll-tag">
+                                  <ScrollText size={12} />
+                                  <span>scrollable</span>
+                                </span>
+                              </div>
+
+                              <div className="stack-pdf-thumb">
+                                <img
+                                  src={pdfItem.cover || pdfItem.pages[0]}
+                                  alt={pdfItem.title}
+                                  loading="lazy"
+                                />
+                                <div className="stack-pdf-page-stack-indicator">
+                                  {pdfItem.pages.length} pages
+                                </div>
+                              </div>
+
+                              <div className="stack-design-meta">
+                                <h3 className="stack-frame-title">{pdfItem.title}</h3>
+                                <p className="stack-frame-caption">{pdfItem.description}</p>
+                                <div className="stack-folder-open-row" style={{ marginTop: '6px' }}>
+                                  <span>scroll & view PDF</span>
+                                  <ArrowRight size={14} />
+                                </div>
                               </div>
                             </div>
-                            <div className="stack-design-meta">
-                              <div className="stack-design-title-row">
-                                <h3 className="stack-frame-title">{design.title}</h3>
-                                {design.tag && (
-                                  <span className="stack-design-tag">{design.tag}</span>
+                          ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Standalone Designs (e.g., Canva posters, HTML pages, Framer sites) */}
+                  {selectedStack.items.some((i) => i.type === 'design') && (
+                    <div className="stack-subsection">
+                      {selectedStack.items.some((i) => i.type === 'pdf') && (
+                        <div className="stack-subsection-header">
+                          <div className="stack-subsection-title">
+                            <Layers size={15} style={{ color: selectedStack.accentColor }} />
+                            <span>Posters, Flyers & Brand Graphics</span>
+                          </div>
+                          <span className="stack-subsection-hint">
+                            {selectedStack.items.filter((i) => i.type === 'design').length} designs
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="stack-designs-grid">
+                        {(() => {
+                          const standaloneList = selectedStack.items.filter(
+                            (i) => i.type === 'design'
+                          );
+                          return standaloneList.map((design, dIdx) => (
+                            <div
+                              key={design.id || dIdx}
+                              className="stack-design-card"
+                              onClick={() =>
+                                setLightboxState({
+                                  items: standaloneList,
+                                  index: dIdx
+                                })
+                              }
+                            >
+                              <div className="stack-design-thumb">
+                                <img src={design.src} alt={design.title} loading="lazy" />
+                                <div className="stack-zoom-pill">
+                                  <ZoomIn size={14} />
+                                </div>
+                              </div>
+                              <div className="stack-design-meta">
+                                <div className="stack-design-title-row">
+                                  <h3 className="stack-frame-title">{design.title}</h3>
+                                  {design.tag && (
+                                    <span className="stack-design-tag">{design.tag}</span>
+                                  )}
+                                </div>
+                                <p className="stack-frame-caption">{design.description}</p>
+                                {design.liveUrl && (
+                                  <a
+                                    href={design.liveUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="stack-design-live-link"
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    <span>visit live</span>
+                                    <ExternalLink size={12} />
+                                  </a>
                                 )}
                               </div>
-                              <p className="stack-frame-caption">{design.description}</p>
-                              {design.liveUrl && (
-                                <a
-                                  href={design.liveUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="stack-design-live-link"
-                                  onClick={(e) => e.stopPropagation()}
-                                >
-                                  <span>visit live</span>
-                                  <ExternalLink size={12} />
-                                </a>
-                              )}
                             </div>
-                          </div>
-                        ));
-                      })()}
+                          ));
+                        })()}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -703,6 +793,91 @@ export default function About({ onNavigate }) {
             </div>
           </div>
         </div>,
+          document.body
+        )}
+
+      {/* Scrollable Multi-Page PDF Document Viewer Modal */}
+      {pdfViewerItem &&
+        createPortal(
+          <div
+            className="cert-modal-backdrop"
+            style={{ zIndex: 10050 }}
+            onClick={() => setPdfViewerItem(null)}
+          >
+            <div
+              className="stack-pdf-viewer-dialog"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label={pdfViewerItem.title}
+            >
+              {/* Sticky Reader Header */}
+              <div className="stack-pdf-viewer-header">
+                <div className="stack-pdf-viewer-title-group">
+                  <div className="stack-pdf-viewer-icon">
+                    <FileText size={20} color="#00c4cc" />
+                  </div>
+                  <div>
+                    <h2 className="stack-pdf-viewer-title">{pdfViewerItem.title}</h2>
+                    <p className="stack-pdf-viewer-sub">
+                      {pdfViewerItem.pages.length} pages · scroll vertically to read
+                    </p>
+                  </div>
+                </div>
+
+                <div className="stack-pdf-viewer-actions">
+                  <a
+                    href={pdfViewerItem.pdfUrl}
+                    download
+                    className="cert-modal-action-link"
+                    title="Download PDF"
+                  >
+                    <Download size={14} />
+                    <span>Download PDF</span>
+                  </a>
+                  <a
+                    href={pdfViewerItem.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-modal-action-link"
+                    title="Open PDF in new tab"
+                  >
+                    <ExternalLink size={14} />
+                    <span>Open Tab</span>
+                  </a>
+                  <button
+                    className="stack-pdf-close-btn"
+                    onClick={() => setPdfViewerItem(null)}
+                    aria-label="Close PDF viewer"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Smooth Vertical Scroll Area with All PDF Pages */}
+              <div className="stack-pdf-scroll-area">
+                {pdfViewerItem.description && (
+                  <p className="stack-pdf-viewer-desc">{pdfViewerItem.description}</p>
+                )}
+
+                <div className="stack-pdf-pages-stack">
+                  {pdfViewerItem.pages.map((pageSrc, pIdx) => (
+                    <div key={pIdx} className="stack-pdf-page-sheet">
+                      <div className="stack-pdf-page-label">
+                        Page {pIdx + 1} of {pdfViewerItem.pages.length}
+                      </div>
+                      <img
+                        src={pageSrc}
+                        alt={`${pdfViewerItem.title} — Page ${pIdx + 1}`}
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>,
           document.body
         )}
 
