@@ -137,6 +137,52 @@ export const STACK_WORKS = [
               'Minimalist dark settings screen featuring instant search, @Predeesh account integration, and real-time Listen Together session sharing.'
           }
         ]
+      },
+      {
+        id: 'instagen-frames',
+        type: 'folder',
+        title: 'InstaGen — Social Media App',
+        subtitle: 'Mobile App UI Frames',
+        description:
+          'Next-generation Gen Z social platform UI designed in Figma featuring clean branding splash, streamlined authentication, direct messaging, expressive creator profiles, and deep privacy controls.',
+        tag: 'UI Frames',
+        coverFrames: [
+          './assets/stack/figma/instagen/01_splash.png',
+          './assets/stack/figma/instagen/04_profile.jpg',
+          './assets/stack/figma/instagen/05_settings.jpg'
+        ],
+        frames: [
+          {
+            src: './assets/stack/figma/instagen/01_splash.png',
+            title: '01 · Brand Splash Screen',
+            description:
+              'Minimalist launch screen spotlighting the bold iG monogram and From InstaGen signature identity.'
+          },
+          {
+            src: './assets/stack/figma/instagen/02_login.png',
+            title: '02 · Login & Account Access',
+            description:
+              'Clean pill-shaped email and password fields with inline recovery pill and instant account creation.'
+          },
+          {
+            src: './assets/stack/figma/instagen/03_messages.jpg',
+            title: '03 · Direct Messages Inbox',
+            description:
+              'Dark-mode messaging thread list featuring gradient contact avatars, unread indicators, search, and quick edit actions.'
+          },
+          {
+            src: './assets/stack/figma/instagen/04_profile.jpg',
+            title: '04 · Creator Profile Showcase',
+            description:
+              'High-impact profile card combining full-bleed creator portrait, follower metrics, designer bio, and media grid tabs.'
+          },
+          {
+            src: './assets/stack/figma/instagen/05_settings.jpg',
+            title: '05 · Settings & Customization',
+            description:
+              'Organized settings hierarchy covering Account Center, Close Friends, privacy tools, tablet layout, and UI theme controls.'
+          }
+        ]
       }
     ]
   },
